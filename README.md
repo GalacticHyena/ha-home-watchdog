@@ -1,30 +1,30 @@
 # Home Watchdog
 
-Vlastní integrace pro **Home Assistant** (připravená pro HACS), která automaticky hlídá zdraví chytré domácnosti a spojuje všechny problémy do jediného přehledného senzoru — bez ručního psaní složitých Jinja2 šablon.
+A custom **Home Assistant** integration (HACS-ready) that automatically monitors your smart home health and aggregates actionable issues into a single summary sensor — no manual Jinja2 templates required.
 
-## Co hlídá
-- **🪫 Slabé baterie** — senzory a binární senzory s `device_class: battery` pod nastavitelným prahem (výchozí `20 %`).
-- **🚨 Chyby a bezpečnostní alarmy** — `problem`, `safety`, `smoke`, `gas`, `moisture`, `carbon_monoxide`, `tamper`, výpadky `connectivity` a diagnostické `*_error` / `*_fault` senzory.
-- **📡 Offline zařízení** — seskupená podle `device_id` s nastavitelným zpožděním (`offline_minutes`, výchozí `10 min`), aby nehlásila krátké výpadky při restartu.
-- **🔄 Čekající aktualizace** — všechny `update.*` ve stavu `on`.
-- **🔧 Opravy HA (Repairs)** — aktivní neignorované záznamy přímo z `issue_registry`.
+## What It Monitors
+- **🪫 Low Batteries** — `sensor` and `binary_sensor` entities with `device_class: battery` below a configurable threshold (default `20%`).
+- **🚨 Errors & Safety Alarms** — `binary_sensor` problems (`problem`, `safety`, `smoke`, `gas`, `moisture`, `carbon_monoxide`, `tamper`), `connectivity` losses, and diagnostic `*_error` / `*_fault` sensors.
+- **📡 Offline Devices** — grouped by `device_id` with a configurable debounce delay (`offline_minutes`, default `10 min`) to avoid false alerts during restarts.
+- **🔄 Pending Updates** — all `update.*` entities in the `on` state.
+- **🔧 Home Assistant Repairs** — active, non-dismissed issues directly from `issue_registry`.
 
-## Chytré filtrování
-- Automaticky ignoruje telefony, tablety a hodinky (`mobile_app`).
-- Podporuje **štítky HA** (výchozí `watchdog_ignore`), ruční výběr ignorovaných entit v UI i čárkou oddělený seznam štítků / `entity_id` / ID oprav.
+## Smart Noise Filtering
+- Automatically ignores phones, tablets, and watches (`mobile_app`).
+- Supports **Home Assistant Labels** (default `watchdog_ignore`), a native entity picker for ignored entities, and a comma-separated ignore list (labels, `entity_id`s, or repair `issue_id`s).
 
-## Instalace
-1. **Přes HACS:** přidejte tento repozitář jako *Custom repository* (typ **Integration**) a nainstalujte **Home Watchdog**, nebo zkopírujte složku `custom_components/home_watchdog` do `/config/custom_components/`.
-2. Restartujte Home Assistant.
-3. Přejděte do **Nastavení → Zařízení a služby → `+ Přidat integraci` → Home Watchdog** (kompletně v češtině i angličtině).
+## Installation
+1. **Via HACS:** Add this repository as a *Custom repository* (category **Integration**) and install **Home Watchdog**, or copy `custom_components/home_watchdog` into `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & services → `+ Add integration` → Home Watchdog** (UI setup in English & Czech).
 
-## Vytvořené entity
+## Entities Created
 - `binary_sensor.home_watchdog_alert` (`on` / `off`)
-- `sensor.home_watchdog_summary` (krátký textový přehled přímo ve stavu entity)
-- `sensor.home_watchdog_issues` (celkový počet problémů + atributy `summary`, `low_batteries`, `errors`, `offline_devices`, `pending_updates`, `repairs`)
+- `sensor.home_watchdog_summary` (compact readable text summary in state)
+- `sensor.home_watchdog_issues` (total issue count + `summary`, `low_batteries`, `errors`, `offline_devices`, `pending_updates`, `repairs` attributes)
 - `sensor.home_watchdog_low_batteries`, `sensor.home_watchdog_errors`, `sensor.home_watchdog_offline_devices`, `sensor.home_watchdog_pending_updates`, `sensor.home_watchdog_ha_repairs`
 
-## Ukázka Markdown karty v HA
+## Example Markdown Card
 ```yaml
 type: markdown
 title: ⚠️ Home Watchdog
