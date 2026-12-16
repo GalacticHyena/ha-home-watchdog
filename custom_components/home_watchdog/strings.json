@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Home Watchdog",
+        "description": "Automatically monitors low batteries, device errors, offline devices, pending updates, and HA Repairs.",
+        "data": {
+          "battery_threshold": "Low battery threshold (%)",
+          "offline_minutes": "Report offline after (minutes)",
+          "scan_interval": "Scan interval (seconds)",
+          "check_batteries": "Monitor low batteries",
+          "check_errors": "Monitor device errors & safety alarms",
+          "check_offline": "Monitor offline / unavailable devices",
+          "check_updates": "Monitor pending updates",
+          "check_repairs": "Monitor Home Assistant Repairs",
+          "ignore_mobile_app": "Ignore mobile phones & tablets (mobile_app)",
+          "ignore_label": "Ignore entities/devices with HA label",
+          "ignored_entities": "Explicitly ignored entities"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Home Watchdog is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Home Watchdog Options",
+        "description": "Adjust thresholds, monitored categories, and ignored devices or entities.",
+        "data": {
+          "battery_threshold": "Low battery threshold (%)",
+          "offline_minutes": "Report offline after (minutes)",
+          "scan_interval": "Scan interval (seconds)",
+          "check_batteries": "Monitor low batteries",
+          "check_errors": "Monitor device errors & safety alarms",
+          "check_offline": "Monitor offline / unavailable devices",
+          "check_updates": "Monitor pending updates",
+          "check_repairs": "Monitor Home Assistant Repairs",
+          "ignore_mobile_app": "Ignore mobile phones & tablets (mobile_app)",
+          "ignore_label": "Ignore entities/devices with HA label",
+          "ignored_entities": "Explicitly ignored entities"
+        }
+      }
+    }
+  }
+}

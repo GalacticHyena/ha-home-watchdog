@@ -1,0 +1,12 @@
+{
+  "domain": "home_watchdog",
+  "name": "Home Watchdog",
+  "codeowners": ["@GalacticHyena"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/GalacticHyena/ha-home-watchdog",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "1.0.0"
+}

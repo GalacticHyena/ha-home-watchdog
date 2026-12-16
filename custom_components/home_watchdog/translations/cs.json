@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavení Home Watchdog",
+        "description": "Automaticky hlídá slabé baterie, chyby zařízení, offline zařízení, čekající aktualizace a Opravy v Home Assistantu.",
+        "data": {
+          "battery_threshold": "Práh slabé baterie (%)",
+          "offline_minutes": "Hlásit offline zařízení po (minutách)",
+          "scan_interval": "Interval kontroly (sekundy)",
+          "check_batteries": "Hlídání slabých baterií",
+          "check_errors": "Hlídání chyb a bezpečnostních alarmů",
+          "check_offline": "Hlídání offline / nedostupných zařízení",
+          "check_updates": "Hlídání čekajících aktualizací",
+          "check_repairs": "Hlídání Oprav v Home Assistantu (Repairs)",
+          "ignore_mobile_app": "Ignorovat telefony, hodinky a tablety (mobile_app)",
+          "ignore_label": "Ignorovat entity/zařízení se štítkem (Label)",
+          "ignored_entities": "Ručně ignorované entity"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Home Watchdog už je nastavený."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Home Watchdog",
+        "description": "Upravte prahy, sledované kategorie a ignorované entity nebo štítky.",
+        "data": {
+          "battery_threshold": "Práh slabé baterie (%)",
+          "offline_minutes": "Hlásit offline zařízení po (minutách)",
+          "scan_interval": "Interval kontroly (sekundy)",
+          "check_batteries": "Hlídání slabých baterií",
+          "check_errors": "Hlídání chyb a bezpečnostních alarmů",
+          "check_offline": "Hlídání offline / nedostupných zařízení",
+          "check_updates": "Hlídání čekajících aktualizací",
+          "check_repairs": "Hlídání Oprav v Home Assistantu (Repairs)",
+          "ignore_mobile_app": "Ignorovat telefony, hodinky a tablety (mobile_app)",
+          "ignore_label": "Ignorovat entity/zařízení se štítkem (Label)",
+          "ignored_entities": "Ručně ignorované entity"
+        }
+      }
+    }
+  }
+}
