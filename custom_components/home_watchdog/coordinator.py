@@ -29,6 +29,7 @@ from .const import (
     CONF_CHECK_UPDATES,
     CONF_IGNORE_LABEL,
     CONF_IGNORE_MOBILE_APP,
+    CONF_IGNORED_DEVICES,
     CONF_IGNORED_ENTITIES,
     CONF_OFFLINE_MINUTES,
     CONF_SCAN_INTERVAL,
@@ -108,6 +109,7 @@ class HomeWatchdogCoordinator(DataUpdateCoordinator[WatchdogData]):
         check_repairs = bool(self._get_opt(CONF_CHECK_REPAIRS, DEFAULT_CHECK_REPAIRS))
         ignore_mobile_app = bool(self._get_opt(CONF_IGNORE_MOBILE_APP, DEFAULT_IGNORE_MOBILE_APP))
         ignore_label_raw = str(self._get_opt(CONF_IGNORE_LABEL, DEFAULT_IGNORE_LABEL) or "").strip()
+        ignored_devices = set(self._get_opt(CONF_IGNORED_DEVICES, []) or [])
         ignored_entities = set(self._get_opt(CONF_IGNORED_ENTITIES, []) or [])
 
         # Parse comma-separated tokens from ignore_label so users can also paste entity_ids or repair issue_ids
@@ -149,6 +151,8 @@ class HomeWatchdogCoordinator(DataUpdateCoordinator[WatchdogData]):
 
             device = dev_reg.async_get(reg_entry.device_id) if (reg_entry and reg_entry.device_id) else None
             if device is not None:
+                if device.id in ignored_devices:
+                    continue
                 if ignore_label_ids and (device.labels & ignore_label_ids):
                     continue
                 if ignore_mobile_app and any(
@@ -248,6 +252,7 @@ class HomeWatchdogCoordinator(DataUpdateCoordinator[WatchdogData]):
                     offline_devices.append(
                         {
                             "name": info["name"],
+                            "device_id": info["device_id"],
                             "entity_count": len(info["entities"]),
                             "entities": info["entities"][:10],
                             "minutes": int(elapsed.total_seconds() // 60),

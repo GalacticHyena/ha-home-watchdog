@@ -14,8 +14,9 @@
           "check_updates": "Hlídání čekajících aktualizací",
           "check_repairs": "Hlídání Oprav v Home Assistantu (Repairs)",
           "ignore_mobile_app": "Ignorovat telefony, hodinky a tablety (mobile_app)",
-          "ignore_label": "Ignorovat entity/zařízení se štítkem (Label)",
-          "ignored_entities": "Ručně ignorované entity"
+          "ignored_devices": "Ignorovaná zařízení (ignoruje všechny entity zařízení)",
+          "ignored_entities": "Ignorované entity",
+          "ignore_label": "Ignorovat štítek HA / čárkou oddělená ID"
         }
       }
     },
@@ -27,8 +28,9 @@
     "step": {
       "init": {
         "title": "Možnosti Home Watchdog",
-        "description": "Upravte prahy, sledované kategorie a ignorované entity nebo štítky.",
+        "description": "Zaškrtněte aktuální hlášení níže pro okamžité ignorování, nebo upravte prahy a sledované kategorie.",
         "data": {
+          "quick_ignore": "Aktuálně hlášené položky (zaškrtnutím ignorujete)",
           "battery_threshold": "Práh slabé baterie (%)",
           "offline_minutes": "Hlásit offline zařízení po (minutách)",
           "scan_interval": "Interval kontroly (sekundy)",
@@ -38,8 +40,9 @@
           "check_updates": "Hlídání čekajících aktualizací",
           "check_repairs": "Hlídání Oprav v Home Assistantu (Repairs)",
           "ignore_mobile_app": "Ignorovat telefony, hodinky a tablety (mobile_app)",
-          "ignore_label": "Ignorovat entity/zařízení se štítkem (Label)",
-          "ignored_entities": "Ručně ignorované entity"
+          "ignored_devices": "Ignorovaná zařízení (ignoruje všechny entity zařízení)",
+          "ignored_entities": "Ignorované entity",
+          "ignore_label": "Ignorovat štítek HA / čárkou oddělená ID"
         }
       }
     }

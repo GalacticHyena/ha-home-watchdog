@@ -14,8 +14,9 @@
           "check_updates": "Monitor pending updates",
           "check_repairs": "Monitor Home Assistant Repairs",
           "ignore_mobile_app": "Ignore mobile phones & tablets (mobile_app)",
-          "ignore_label": "Ignore entities/devices with HA label",
-          "ignored_entities": "Explicitly ignored entities"
+          "ignored_devices": "Ignored devices (ignores all entities of selected devices)",
+          "ignored_entities": "Ignored entities",
+          "ignore_label": "Ignore HA label / custom comma-separated IDs"
         }
       }
     },
@@ -27,8 +28,9 @@
     "step": {
       "init": {
         "title": "Home Watchdog Options",
-        "description": "Adjust thresholds, monitored categories, and ignored devices or entities.",
+        "description": "Tick any currently active alerts below to ignore them in one click, or adjust thresholds and categories.",
         "data": {
+          "quick_ignore": "Currently active alerts (tick to ignore)",
           "battery_threshold": "Low battery threshold (%)",
           "offline_minutes": "Report offline after (minutes)",
           "scan_interval": "Scan interval (seconds)",
@@ -38,8 +40,9 @@
           "check_updates": "Monitor pending updates",
           "check_repairs": "Monitor Home Assistant Repairs",
           "ignore_mobile_app": "Ignore mobile phones & tablets (mobile_app)",
-          "ignore_label": "Ignore entities/devices with HA label",
-          "ignored_entities": "Explicitly ignored entities"
+          "ignored_devices": "Ignored devices (ignores all entities of selected devices)",
+          "ignored_entities": "Ignored entities",
+          "ignore_label": "Ignore HA label / custom comma-separated IDs"
         }
       }
     }
